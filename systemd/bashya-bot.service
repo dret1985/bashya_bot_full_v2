@@ -1,0 +1,11 @@
+[Unit]
+Description=Башня Telegram MQTT Bot
+After=network.target
+
+[Service]
+WorkingDirectory=/root/telegram-bot/bashya_bot
+ExecStart=/root/telegram-bot/bashya_bot/.venv/bin/python bot.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
