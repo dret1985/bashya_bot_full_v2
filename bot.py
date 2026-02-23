@@ -143,11 +143,11 @@ HELP_TEXT = (
     "*Статуси (MQTT):*\n"
     "• Насос: `pump/status/status` (або `pump/status`) — ON/OFF\n"
     "• Джерело: `pump/status/source` — auto/manual/watchdog/init\n"
-    "• Режим Башні: `pump/mode` та `pump/mode/#` — auto/manual\n"
+    "• Режим насоса: `pump/mode` та `pump/mode/#` — auto/manual\n"
     "• Поплавки: `tower/upper`, `tower/lower` — OPEN/CLOSED\n\n"
     "*Підтвердження команд:*\n"
     "Після ON/OFF бот чекає зміну статусу у MQTT і пише ✅ або ⚠️.\n\n"
-    "*Режим бота:*\n"
+    "*Режим насоса:*\n"
     "У 'Автоматичному режимі бота' можна заборонити ON/OFF/таймер (див. config.ini).\n"
 )
 
@@ -436,12 +436,12 @@ def status_text(s):
     pump = ""
     if s.get("pump_status") is not None:
         pump += "🚰 Насос: *{}*\n".format(s["pump_status"])
-    pump += "🏗 Режим Башні: *{}*\n".format(ua_tower_mode(s.get("tower_mode")))
+    pump += "⛽ Режим насоса: *{}*\n".format(ua_tower_mode(s.get("tower_mode")))
     if s.get("pump_source") is not None:
         pump += "🧾 Джерело: *{}*\n".format(s["pump_source"])
 
     return (
-        "🧠 Режим бота: *{bot_mode}*\n"
+        "🧠 Режим насоса: *{bot_mode}*\n"
         "{pump}"
         "🟦 Верхній поплавок: *{upper}*\n"
         "🟩 Нижній поплавок: *{lower}*\n"
