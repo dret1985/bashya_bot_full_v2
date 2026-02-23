@@ -1,0 +1,2 @@
+# bashya_bot_full_v2
+bashya_bot_full_v2
